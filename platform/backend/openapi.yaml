@@ -1,0 +1,112 @@
+openapi: 3.1.0
+info:
+  title: NEXUS STUDY AI API
+  version: 1.0.0
+  description: REST API specification for NEXUS STUDY AI (implemented live in Node/Express server.ts and mirrored in FastAPI gateway).
+paths:
+  /api/v1/health:
+    get:
+      summary: Check NEXUS Engine Adapter, Gemini Router, and Database status
+      responses:
+        '200':
+          description: Engine health payload
+  /api/v1/auth/register:
+    post:
+      summary: Register a new student account
+      responses:
+        '201':
+          description: Created user and session Bearer token
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate existing user
+      responses:
+        '200':
+          description: User profile and Bearer token
+  /api/v1/student/profile:
+    get:
+      summary: Get authenticated student profile
+      responses:
+        '200':
+          description: Student profile
+    put:
+      summary: Update student grade, subjects, and daily study goal
+      responses:
+        '200':
+          description: Updated profile
+  /api/v1/curriculum:
+    get:
+      summary: List grades, subjects, and grounded lessons
+      responses:
+        '200':
+          description: Curriculum catalog
+  /api/v1/ai/chat:
+    post:
+      summary: Ask Smart Tutor with RAG curriculum grounding and explanation mode
+      responses:
+        '200':
+          description: Tutor message with source citations
+  /api/v1/ai/mindmap:
+    post:
+      summary: Generate interactive Mind Map JSON tree from lesson, PDF, or topic
+      responses:
+        '200':
+          description: Mind map hierarchy
+  /api/v1/ai/classroom/generate:
+    post:
+      summary: Generate dual-teacher (Teacher A & Teacher B) interactive dialogue
+      responses:
+        '200':
+          description: Classroom script turns
+  /api/v1/ai/classroom/interrupt:
+    post:
+      summary: Interrupt dual-teacher dialogue with a student question
+      responses:
+        '200':
+          description: Responsive teacher turns
+  /api/v1/ai/tts:
+    post:
+      summary: Synthesize Arabic/English educational speech (WAV)
+      responses:
+        '200':
+          description: Base64 WAV audio
+  /api/v1/documents/upload:
+    post:
+      summary: Upload PDF or TXT document with page extraction and security validation
+      responses:
+        '201':
+          description: Uploaded document and 10-point analysis
+  /api/v1/documents/{document_id}/analyze:
+    post:
+      summary: Analyze a specific page range of an uploaded document
+      responses:
+        '200':
+          description: Page-cited document analysis
+  /api/v1/ai/quiz:
+    post:
+      summary: Generate timed practice exam with why-right and why-wrong explanations
+      responses:
+        '201':
+          description: Exam object
+  /api/v1/exams/{exam_id}/submit:
+    post:
+      summary: Grade submitted exam and detect weak topics
+      responses:
+        '200':
+          description: Graded exam result
+  /api/v1/student/progress:
+    get:
+      summary: Get student progress metrics and weak topics
+      responses:
+        '200':
+          description: Progress analytics
+  /api/v1/study-plans:
+    get:
+      summary: List study plan sessions
+      responses:
+        '200':
+          description: Study plan items
+    post:
+      summary: Create a study plan session
+      responses:
+        '201':
+          description: Created study plan item

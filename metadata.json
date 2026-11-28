@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS STUDY AI",
+  "description": "منصة تعليمية تفاعلية متكاملة بالذكاء الاصطناعي — شروحات المناهج، الخرائط الذهنية التفاعلية، الفصل الصوتي الثنائي، تحليل ملفات PDF، والامتحانات الذكية.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
